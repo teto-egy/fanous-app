@@ -97,8 +97,41 @@
     background:rgba(11,27,43,.82); color:#FBF4E2; border-radius:8px;
     padding:2px 9px; font-size:.78rem; font-weight:700; letter-spacing:.02em;
   }
-  .ct-frame { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
-  .ct-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  /* مشغّل الفيلم: طبقة فوق الصفحة، الفيديو بيتشغّل جواها */
+  body.ct-locked { overflow:hidden; }
+  .ct-modal {
+    position:fixed; inset:0; z-index:99999; background:rgba(11,27,43,.9);
+    display:flex; align-items:center; justify-content:center; padding:14px;
+  }
+  .ct-modal[hidden] { display:none; }
+  .ct-modal-box {
+    width:min(980px,100%); background:#0B1B2B; border-radius:16px; overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.45); border:1px solid rgba(232,214,172,.35);
+  }
+  .ct-modal-bar {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 12px; color:#FBF4E2; background:#0B1B2B;
+  }
+  .ct-modal-title { font-size:.92rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ct-modal-close {
+    appearance:none; cursor:pointer; font:inherit; font-weight:700; font-size:.86rem;
+    background:#E8D6AC; color:#3A2C0A; border:1px solid #CBB173; border-radius:12px;
+    min-height:44px; padding:8px 14px; display:inline-flex; align-items:center; gap:8px;
+  }
+  .ct-modal-close:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .ct-modal-close { white-space:nowrap; }
+  .ct-close-short { display:none; }
+  @media (max-width:600px) {
+    .ct-close-long { display:none; }
+    .ct-close-short { display:inline; }
+  }
+  .ct-modal-frame { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .ct-modal-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .ct-modal-foot { padding:8px 12px 12px; color:#C9BE9E; font-size:.78rem; }
+  @media (max-width:600px) {
+    .ct-modal { padding:0; align-items:flex-start; }
+    .ct-modal-box { border-radius:0; border:0; margin-top:0; }
+  }
 
   .ct-body { display:flex; flex-direction:column; gap:8px; padding:14px 16px 16px; flex:1; }
   .ct-body h3 { margin:0; font-size:1.04rem; color:var(--ct-ink); line-height:1.35; }
@@ -414,6 +447,17 @@
   </footer>
 </main>
 
+<div class="ct-modal" id="ct-modal" role="dialog" aria-modal="true" aria-label="مشغّل الفيلم" hidden>
+  <div class="ct-modal-box">
+    <div class="ct-modal-bar">
+      <span class="ct-modal-title" id="ct-modal-title"></span>
+      <button type="button" class="ct-modal-close" id="ct-modal-close" aria-label="اقفل الفيلم وارجع للصفحة"><span aria-hidden="true">✕</span> <span class="ct-close-long">اقفل وارجع للصفحة</span><span class="ct-close-short">اقفل</span></button>
+    </div>
+    <div class="ct-modal-frame" id="ct-modal-frame"></div>
+    <div class="ct-modal-foot">الفيلم بيتعرض من القناة الرسمية على يوتيوب. اقفل النافذة لو خلصت.</div>
+  </div>
+</div>
+
 <script src="/nav-kids.js"></script>
 <script src="/nav-family.js"></script>
 <script src="/nav-tahfeez.js"></script>
@@ -423,46 +467,58 @@
 (function () {
   "use strict";
 
-  var current = null;
+  var modal = document.getElementById('ct-modal');
+  var frameBox = document.getElementById('ct-modal-frame');
+  var titleEl = document.getElementById('ct-modal-title');
+  var closeBtn = document.getElementById('ct-modal-close');
+  var lastFocus = null;
 
-  function stopCurrent() {
-    if (!current) return;
-    current.frame.replaceWith(current.poster);
-    current = null;
-  }
-
-  function play(card, id) {
-    if (current && current.card === card) {
-      var f0 = current.frame.querySelector('iframe');
-      if (f0) f0.focus();
-      return;
-    }
-    stopCurrent();
-    var poster = card.querySelector('.ct-poster');
-    if (!poster) return;
-    var frame = document.createElement('div');
-    frame.className = 'ct-frame';
+  function openModal(card, id) {
+    if (!modal || !frameBox) { window.location.href = 'https://www.youtube.com/watch?v=' + id; return; }
+    lastFocus = document.activeElement;
+    var h = card.querySelector('h3');
+    var name = h ? h.textContent : 'فيلم';
+    if (titleEl) titleEl.textContent = name;
+    frameBox.innerHTML = '';
     var ifr = document.createElement('iframe');
     ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-    var h = card.querySelector('h3');
-    ifr.title = h ? h.textContent : 'فيلم';
+    ifr.title = name;
     ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
     ifr.setAttribute('allowfullscreen', '');
     ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    frame.appendChild(ifr);
-    poster.replaceWith(frame);
-    current = { card: card, frame: frame, poster: poster };
-    ifr.focus();
+    frameBox.appendChild(ifr);
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('ct-locked');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    frameBox.innerHTML = '';
+    document.body.classList.remove('ct-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
 
   document.addEventListener('click', function (ev) {
     var trigger = ev.target.closest ? ev.target.closest('.ct-poster, .ct-play-btn') : null;
-    if (!trigger) return;
-    var card = trigger.closest('.ct-card');
-    var id = trigger.getAttribute('data-yt');
-    if (!card || !id) return;
-    ev.preventDefault();
-    play(card, id);
+    if (trigger) {
+      var card = trigger.closest('.ct-card');
+      var id = trigger.getAttribute('data-yt');
+      if (!card || !id) return;
+      ev.preventDefault();
+      openModal(card, id);
+      return;
+    }
+    if (ev.target === modal) closeModal();
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.keyCode === 27) closeModal();
   });
 
   /* الفلتر — بيظهر بس لما الجافاسكريبت يشتغل، ومن غيره الصفحة بتعرض كل الأفلام */
@@ -482,7 +538,6 @@
       c.hidden = !show;
       if (show) n++;
     });
-    if (current && current.card.hidden) stopCurrent();
     if (countEl) countEl.textContent = n === 1 ? 'فيلم واحد' : (ar(n) + ' فيلم');
     var empty = document.getElementById('ct-none');
     if (empty) empty.hidden = n !== 0;
