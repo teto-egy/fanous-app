@@ -41,17 +41,15 @@
   }
   .ct-filters { display:none; flex-direction:column; gap:14px; }
   .ct-filters.is-ready { display:flex; }
-  .ct-tabs, .ct-chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .ct-tab, .ct-chip {
+  .ct-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .ct-chip {
     appearance:none; cursor:pointer; font:inherit; font-size:.92rem; font-weight:700;
     border-radius:999px; border:1px solid var(--ct-line); background:#fff;
     color:var(--ct-ink-2); padding:9px 16px; min-height:44px; display:inline-flex; align-items:center; gap:8px;
     transition:background .15s ease, color .15s ease, border-color .15s ease;
   }
-  .ct-tab .ct-n { font-size:.78rem; font-weight:700; color:var(--ct-muted); background:#F5EFDF; border-radius:999px; padding:1px 8px; }
-  .ct-tab.is-on, .ct-chip.is-on { background:var(--ct-ink); color:#FBF4E2; border-color:var(--ct-ink); }
-  .ct-tab.is-on .ct-n { background:rgba(255,255,255,.16); color:#FBF4E2; }
-  .ct-tab:focus-visible, .ct-chip:focus-visible, .ct-poster:focus-visible, .ct-play-btn:focus-visible, .ct-src:focus-visible {
+  .ct-chip.is-on { background:var(--ct-ink); color:#FBF4E2; border-color:var(--ct-ink); }
+  .ct-chip:focus-visible, .ct-poster:focus-visible, .ct-play-btn:focus-visible, .ct-src:focus-visible {
     outline:2px solid var(--ct-gold); outline-offset:3px;
   }
   .ct-chip { font-size:.84rem; font-weight:600; padding:7px 14px; background:#FBF7EF; }
@@ -99,11 +97,6 @@
     background:rgba(11,27,43,.82); color:#FBF4E2; border-radius:8px;
     padding:2px 9px; font-size:.78rem; font-weight:700; letter-spacing:.02em;
   }
-  .ct-age {
-    position:absolute; top:10px; inset-inline-end:10px; z-index:2;
-    background:rgba(255,255,255,.95); color:#5A4210; border:1px solid #E3CF9C;
-    border-radius:999px; padding:2px 10px; font-size:.74rem; font-weight:800;
-  }
   .ct-frame { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
   .ct-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
@@ -143,7 +136,8 @@
   .ct-note a, .ct-foot a { color:var(--ct-teal); font-weight:700; }
   .ct-foot { margin:0; color:var(--ct-muted); font-size:.86rem; line-height:1.8; }
   .ct-foot strong { color:var(--ct-ink); }
-  @media (prefers-reduced-motion: reduce) { .ct-tab, .ct-chip { transition:none; } }
+  @media (prefers-reduced-motion: reduce) {
+  .ct-chip { transition:none; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"أفلام كرتون مجانية ومسموح بعرضها","url":"https://fanous-kids.vercel.app/cartoons.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"مدرسة عم فانوس","url":"https://fanous-kids.vercel.app/"}}
@@ -176,14 +170,9 @@
   <section class="ct-sec" aria-labelledby="ct-filters-h">
     <div class="ct-sec-head">
       <h2 id="ct-filters-h">اتفرج على اللي يناسبك</h2>
-      <p>اختار لمين الفيلم، أو من أنهي استوديو.</p>
+      <p>اختار الاستوديو اللي تحبه.</p>
     </div>
     <div class="ct-filters" id="ct-filters">
-      <div class="ct-tabs" role="group" aria-label="تصنيف الجمهور">
-        <button type="button" class="ct-tab is-on" data-aud="all" aria-pressed="true">الكل <span class="ct-n">١٠</span></button>
-        <button type="button" class="ct-tab" data-aud="kids" aria-pressed="false">للأطفال <span class="ct-n">٦</span></button>
-        <button type="button" class="ct-tab" data-aud="family" aria-pressed="false">للأكبر والعيلة <span class="ct-n">٤</span></button>
-      </div>
       <div class="ct-chips" role="group" aria-label="اختيار الاستوديو">
         <button type="button" class="ct-chip is-on" data-studio="all" aria-pressed="true">كل الاستوديوهات</button>
         <button type="button" class="ct-chip" data-studio="blender" aria-pressed="false">Blender</button>
@@ -205,17 +194,16 @@
 
     <div class="ct-grid" id="ct-grid">
 
-      <article class="ct-card" data-aud="kids" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-yt="aqz-KE-bpKQ" aria-label="شغّل فيلم Big Buck Bunny، ١٠ دقايق، مناسب من ٦ سنين">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-yt="aqz-KE-bpKQ" aria-label="شغّل فيلم Big Buck Bunny، ١٠ دقايق">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">10:35</span>
-          <span class="ct-age">من ٦ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Big Buck Bunny — الأرنب الكبير</h3>
           <p class="ct-meta"><span>2008</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
-          <p class="ct-story">أرنب طيب بيتعرض لمقالب من تلات قوارض، فيقرر يعلّمهم درس. فيه مقالب عنيفة شوية وفراشة بتموت، فالأحسن معاه حد كبير.</p>
+          <p class="ct-story">أرنب طيب بيتعرض لمقالب من تلات قوارض، فيقرر يعلّمهم درس. فيه مقالب عنيفة شوية وفراشة بتموت.</p>
           <div class="ct-actions">
             <a class="ct-play-btn" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-yt="aqz-KE-bpKQ">شغّل الفيلم</a>
             <a class="ct-src" href="https://peach.blender.org/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Big Buck Bunny (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
@@ -223,12 +211,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="kids" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=JOhiWY7XmoY" data-yt="JOhiWY7XmoY" aria-label="شغّل فيلم Caminandes 1، دقيقة ونص، مناسب من ٤ سنين">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=JOhiWY7XmoY" data-yt="JOhiWY7XmoY" aria-label="شغّل فيلم Caminandes 1، دقيقة ونص">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/JOhiWY7XmoY/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">1:30</span>
-          <span class="ct-age">من ٤ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Caminandes 1: Llama Drama — اللاما والطريق</h3>
@@ -241,12 +228,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="kids" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=Z4C82eyhwgU" data-yt="Z4C82eyhwgU" aria-label="شغّل فيلم Caminandes 2، دقيقتين ونص، مناسب من ٤ سنين">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=Z4C82eyhwgU" data-yt="Z4C82eyhwgU" aria-label="شغّل فيلم Caminandes 2، دقيقتين ونص">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/Z4C82eyhwgU/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">2:26</span>
-          <span class="ct-age">من ٤ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Caminandes 2: Gran Dillama — اللاما والسور</h3>
@@ -259,12 +245,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="kids" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=SkVqJ1SGeL0" data-yt="SkVqJ1SGeL0" aria-label="شغّل فيلم Caminandes 3، دقيقتين ونص، مناسب من ٤ سنين">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=SkVqJ1SGeL0" data-yt="SkVqJ1SGeL0" aria-label="شغّل فيلم Caminandes 3، دقيقتين ونص">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/SkVqJ1SGeL0/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">2:30</span>
-          <span class="ct-age">من ٤ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Caminandes 3: Llamigos — الشتا</h3>
@@ -277,12 +262,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="kids" data-studio="morevna">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=v6-r01Jb_HM" data-yt="v6-r01Jb_HM" aria-label="شغّل حلقة بيبر وكاروت ٥، دقيقتين، مناسبة من ٦ سنين">
+      <article class="ct-card" data-studio="morevna">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=v6-r01Jb_HM" data-yt="v6-r01Jb_HM" aria-label="شغّل حلقة بيبر وكاروت ٥، دقيقتين">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/v6-r01Jb_HM/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">2:13</span>
-          <span class="ct-age">من ٦ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Pepper &amp; Carrot 5: Holiday Special</h3>
@@ -295,12 +279,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="kids" data-studio="morevna">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=cTb1_w8hvqY" data-yt="cTb1_w8hvqY" aria-label="شغّل حلقة بيبر وكاروت ٦، ٧ دقايق ونص، مناسبة من ٦ سنين">
+      <article class="ct-card" data-studio="morevna">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=cTb1_w8hvqY" data-yt="cTb1_w8hvqY" aria-label="شغّل حلقة بيبر وكاروت ٦، ٧ دقايق ونص">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cTb1_w8hvqY/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">7:35</span>
-          <span class="ct-age">من ٦ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Pepper &amp; Carrot 6: مسابقة الجرعات</h3>
@@ -313,17 +296,16 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="family" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=eRsGyueVLvQ" data-yt="eRsGyueVLvQ" aria-label="شغّل فيلم Sintel، ١٥ دقيقة، مناسب من ١٢ سنة">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=eRsGyueVLvQ" data-yt="eRsGyueVLvQ" aria-label="شغّل فيلم Sintel، ١٥ دقيقة">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">14:48</span>
-          <span class="ct-age">من ١٢ سنة</span>
         </a>
         <div class="ct-body">
           <h3>Sintel — سينتل والتنين</h3>
           <p class="ct-meta"><span>2010</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
-          <p class="ct-story">بنت بتربّي تنين صغير، ولما ياخدوه منها، بتبدأ رحلة طويلة تدوّر عليه. فيها قتال ودم وحزن، مش للأطفال الصغار.</p>
+          <p class="ct-story">بنت بتربّي تنين صغير، ولما ياخدوه منها، بتبدأ رحلة طويلة تدوّر عليه. فيها قتال ودم وحزن.</p>
           <div class="ct-actions">
             <a class="ct-play-btn" href="https://www.youtube.com/watch?v=eRsGyueVLvQ" data-yt="eRsGyueVLvQ">شغّل الفيلم</a>
             <a class="ct-src" href="https://durian.blender.org/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Sintel (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
@@ -331,17 +313,16 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="family" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=Y-rmzh0PI3c" data-yt="Y-rmzh0PI3c" aria-label="شغّل فيلم Cosmos Laundromat، ١٢ دقيقة، مناسب من ١٤ سنة">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=Y-rmzh0PI3c" data-yt="Y-rmzh0PI3c" aria-label="شغّل فيلم Cosmos Laundromat، ١٢ دقيقة">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/Y-rmzh0PI3c/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">12:11</span>
-          <span class="ct-age">من ١٤ سنة</span>
         </a>
         <div class="ct-body">
           <h3>Cosmos Laundromat: First Cycle — الخروف</h3>
           <p class="ct-meta"><span>2015</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
-          <p class="ct-story">خروف على جزيرة لوحده بيحس إن حياته بلا معنى، لحد ما يظهرله غريب بيعرض عليه حياة تانية. قصة عن الأمل، ومناسبة للأكبر سنًا.</p>
+          <p class="ct-story">خروف على جزيرة لوحده بيحس إن حياته بلا معنى، لحد ما يظهرله غريب بيعرض عليه حياة تانية. قصة عن الأمل.</p>
           <div class="ct-actions">
             <a class="ct-play-btn" href="https://www.youtube.com/watch?v=Y-rmzh0PI3c" data-yt="Y-rmzh0PI3c">شغّل الفيلم</a>
             <a class="ct-src" href="https://gooseberry.blender.org/cosmos-laundromat-first-cycle/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Cosmos Laundromat (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
@@ -349,12 +330,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="family" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=WhWc3b3KhnY" data-yt="WhWc3b3KhnY" aria-label="شغّل فيلم Spring، ٨ دقايق، مناسب من ٨ سنين">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=WhWc3b3KhnY" data-yt="WhWc3b3KhnY" aria-label="شغّل فيلم Spring، ٨ دقايق">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/WhWc3b3KhnY/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">7:44</span>
-          <span class="ct-age">من ٨ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Spring — الربيع</h3>
@@ -367,12 +347,11 @@
         </div>
       </article>
 
-      <article class="ct-card" data-aud="family" data-studio="blender">
-        <a class="ct-poster" href="https://www.youtube.com/watch?v=PVGeM40dABA" data-yt="PVGeM40dABA" aria-label="شغّل فيلم Coffee Run، ٣ دقايق، مناسب من ٨ سنين">
+      <article class="ct-card" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=PVGeM40dABA" data-yt="PVGeM40dABA" aria-label="شغّل فيلم Coffee Run، ٣ دقايق">
           <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/PVGeM40dABA/hqdefault.jpg" alt="" width="480" height="360">
           <span class="ct-play" aria-hidden="true">▶</span>
           <span class="ct-dur">3:05</span>
-          <span class="ct-age">من ٨ سنين</span>
         </a>
         <div class="ct-body">
           <h3>Coffee Run — فنجان قهوة</h3>
@@ -487,7 +466,7 @@
   });
 
   /* الفلتر — بيظهر بس لما الجافاسكريبت يشتغل، ومن غيره الصفحة بتعرض كل الأفلام */
-  var aud = 'all', studio = 'all';
+  var studio = 'all';
   var cards = [].slice.call(document.querySelectorAll('.ct-card'));
   var countEl = document.getElementById('ct-count');
   var filterBox = document.getElementById('ct-filters');
@@ -499,9 +478,7 @@
   function apply() {
     var n = 0;
     cards.forEach(function (c) {
-      var okA = aud === 'all' || c.getAttribute('data-aud') === aud;
-      var okS = studio === 'all' || c.getAttribute('data-studio') === studio;
-      var show = okA && okS;
+      var show = studio === 'all' || c.getAttribute('data-studio') === studio;
       c.hidden = !show;
       if (show) n++;
     });
@@ -511,17 +488,6 @@
     if (empty) empty.hidden = n !== 0;
   }
 
-  [].slice.call(document.querySelectorAll('.ct-tab')).forEach(function (b) {
-    b.addEventListener('click', function () {
-      aud = b.getAttribute('data-aud');
-      [].slice.call(document.querySelectorAll('.ct-tab')).forEach(function (x) {
-        var on = x === b;
-        x.classList.toggle('is-on', on);
-        x.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      apply();
-    });
-  });
   [].slice.call(document.querySelectorAll('.ct-chip')).forEach(function (b) {
     b.addEventListener('click', function () {
       studio = b.getAttribute('data-studio');
