@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أفلام كرتون مجانية ومسموح بعرضها — مدرسة عم فانوس</title>
+<meta name="description" content="أفلام كرتون كاملة مجانية: أفلام Blender المفتوحة وبيبر وكاروت، بتصنيف للأطفال وللعائلة، مع ترخيص ومصدر رسمي لكل فيلم.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://fanous-kids.vercel.app/cartoons.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="مدرسة عم فانوس">
+<meta property="og:title" content="أفلام كرتون مجانية ومسموح بعرضها — مدرسة عم فانوس">
+<meta property="og:description" content="أفلام كرتون كاملة، مجانية، ومسموح بعرضها — بتصنيف للأطفال وللعائلة.">
+<meta property="og:url" content="https://fanous-kids.vercel.app/cartoons.html">
+<meta property="og:image" content="https://fanous-kids.vercel.app/icons/icon-512.png">
+<meta name="theme-color" content="#0b5b5a">
+<link rel="icon" type="image/png" href="https://fanous-kids.vercel.app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="https://fanous-kids.vercel.app/icons/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="https://fanous-kids.vercel.app/fonts/Alexandria-arabic.woff2" crossorigin>
+<link rel="stylesheet" href="https://fanous-kids.vercel.app/main.css">
+<link rel="stylesheet" href="https://fanous-kids.vercel.app/typography.css">
+<link rel="stylesheet" href="https://fanous-kids.vercel.app/polish.css">
+<link rel="stylesheet" href="https://fanous-kids.vercel.app/theme-v9.css">
+<link rel="stylesheet" href="https://fanous-kids.vercel.app/alexandria.css">
+<style>
+  /* صفحة أفلام الكرتون — ستايلها كله هنا، مش لامس أي ملف عام في الموقع */
+  @media screen {
+    html, body { position: static; width: auto; height: auto; min-height: 100%; overflow: visible; overscroll-behavior: auto; }
+    body { overflow-y: auto; }
+  }
+  .ct-wrap {
+    --ct-gold:#A8802F; --ct-ink:#0B1B2B; --ct-ink-2:#14293B; --ct-muted:#5D6B7A;
+    --ct-teal:#0B6F65; --ct-line:rgba(11,27,43,.12); --ct-r:18px;
+  }
+  .ct-kicker {
+    display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
+    background:linear-gradient(180deg,#FBF4E2,#F4E7C6); color:#7A5A16;
+    border:1px solid #E3CF9C; border-radius:999px; padding:6px 14px;
+    font-size:.82rem; font-weight:700;
+  }
+  .ct-filters { display:none; flex-direction:column; gap:14px; }
+  .ct-filters.is-ready { display:flex; }
+  .ct-tabs, .ct-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .ct-tab, .ct-chip {
+    appearance:none; cursor:pointer; font:inherit; font-size:.92rem; font-weight:700;
+    border-radius:999px; border:1px solid var(--ct-line); background:#fff;
+    color:var(--ct-ink-2); padding:9px 16px; min-height:44px; display:inline-flex; align-items:center; gap:8px;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .ct-tab .ct-n { font-size:.78rem; font-weight:700; color:var(--ct-muted); background:#F5EFDF; border-radius:999px; padding:1px 8px; }
+  .ct-tab.is-on, .ct-chip.is-on { background:var(--ct-ink); color:#FBF4E2; border-color:var(--ct-ink); }
+  .ct-tab.is-on .ct-n { background:rgba(255,255,255,.16); color:#FBF4E2; }
+  .ct-tab:focus-visible, .ct-chip:focus-visible, .ct-poster:focus-visible, .ct-play-btn:focus-visible, .ct-src:focus-visible {
+    outline:2px solid var(--ct-gold); outline-offset:3px;
+  }
+  .ct-chip { font-size:.84rem; font-weight:600; padding:7px 14px; background:#FBF7EF; }
+  .ct-count { color:var(--ct-muted); font-size:.88rem; margin:0; }
+
+  .ct-sec { display:flex; flex-direction:column; gap:18px; }
+  .ct-sec-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .ct-sec-head h2 { margin:0; font-size:1.32rem; color:var(--ct-ink); }
+  .ct-sec-head p { margin:0; color:var(--ct-muted); font-size:.9rem; }
+
+  .ct-warn {
+    border:1px solid #E3D6B6; background:#FBF7EF; border-radius:14px;
+    padding:12px 14px; color:var(--ct-ink-2); font-size:.86rem; line-height:1.7; margin:0;
+  }
+
+  .ct-grid { display:grid; gap:18px; grid-template-columns:1fr; }
+  @media (min-width:600px) { .ct-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (min-width:900px) { .ct-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+  .ct-card {
+    display:flex; flex-direction:column; background:#fff;
+    border:1px solid var(--ct-line); border-radius:var(--ct-r); overflow:hidden;
+    box-shadow:0 1px 2px rgba(11,27,43,.04), 0 10px 26px rgba(11,27,43,.05);
+  }
+  .ct-card[hidden] { display:none; }
+
+  .ct-poster {
+    position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0; border:0;
+    background:linear-gradient(135deg,#14293B,#0B1B2B); cursor:pointer; overflow:hidden;
+  }
+  .ct-poster img { width:100%; height:100%; object-fit:cover; display:block; background:#14293B; }
+  .ct-poster::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,rgba(11,27,43,0) 45%,rgba(11,27,43,.55) 100%);
+    pointer-events:none;
+  }
+  .ct-play {
+    position:absolute; inset:0; margin:auto; width:62px; height:62px; border-radius:50%;
+    display:grid; place-items:center; background:rgba(255,255,255,.92);
+    color:#0B1B2B; font-size:1.35rem; line-height:1; padding-inline-start:4px;
+    box-shadow:0 6px 18px rgba(11,27,43,.28); z-index:2;
+  }
+  .ct-dur {
+    position:absolute; bottom:10px; inset-inline-start:10px; z-index:2;
+    background:rgba(11,27,43,.82); color:#FBF4E2; border-radius:8px;
+    padding:2px 9px; font-size:.78rem; font-weight:700; letter-spacing:.02em;
+  }
+  .ct-age {
+    position:absolute; top:10px; inset-inline-end:10px; z-index:2;
+    background:rgba(255,255,255,.95); color:#5A4210; border:1px solid #E3CF9C;
+    border-radius:999px; padding:2px 10px; font-size:.74rem; font-weight:800;
+  }
+  .ct-frame { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .ct-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+  .ct-body { display:flex; flex-direction:column; gap:8px; padding:14px 16px 16px; flex:1; }
+  .ct-body h3 { margin:0; font-size:1.04rem; color:var(--ct-ink); line-height:1.35; }
+  .ct-meta { margin:0; color:var(--ct-muted); font-size:.8rem; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .ct-meta span.dot { opacity:.45; }
+  .ct-story { margin:0; color:var(--ct-ink-2); font-size:.9rem; line-height:1.65; }
+  .ct-actions { margin-top:auto; padding-top:6px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .ct-play-btn {
+    font:inherit; font-weight:700; font-size:.88rem; text-decoration:none; text-align:center;
+    background:linear-gradient(180deg,#E8D6AC,#DCC489); color:#3A2C0A; border:1px solid #CBB173;
+    border-radius:12px; padding:9px 16px; min-height:44px; display:inline-flex; align-items:center;
+  }
+  .ct-play-btn:hover { background:linear-gradient(180deg,#EFDFB8,#E3CD95); }
+  .ct-src {
+    color:var(--ct-teal); font-size:.82rem; font-weight:700; text-decoration:none;
+    min-height:44px; display:inline-flex; align-items:center;
+  }
+  .ct-src:hover { text-decoration:underline; text-underline-offset:3px; }
+
+  .ct-empty {
+    border:1.5px dashed #D8C7A0; border-radius:var(--ct-r); background:
+      radial-gradient(120% 120% at 50% 0%, #FFFDF7 0%, #FBF4E2 100%);
+    padding:26px 20px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center;
+  }
+  .ct-empty .ct-empty-ico { font-size:1.6rem; }
+  .ct-empty h3 { margin:0; font-size:1.02rem; color:var(--ct-ink); }
+  .ct-empty p { margin:0; color:var(--ct-muted); font-size:.9rem; max-width:52ch; line-height:1.7; }
+
+  .ct-note {
+    border:1px solid #E3D6B6; background:#FBF7EF; border-radius:var(--ct-r);
+    padding:16px 18px; display:flex; flex-direction:column; gap:8px;
+  }
+  .ct-note h2 { margin:0; font-size:.98rem; color:var(--ct-ink); }
+  .ct-note p { margin:0; font-size:.88rem; color:var(--ct-ink-2); line-height:1.75; }
+  .ct-note a, .ct-foot a { color:var(--ct-teal); font-weight:700; }
+  .ct-foot { margin:0; color:var(--ct-muted); font-size:.86rem; line-height:1.8; }
+  .ct-foot strong { color:var(--ct-ink); }
+  @media (prefers-reduced-motion: reduce) { .ct-tab, .ct-chip { transition:none; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"أفلام كرتون مجانية ومسموح بعرضها","url":"https://fanous-kids.vercel.app/cartoons.html","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"مدرسة عم فانوس","url":"https://fanous-kids.vercel.app/"}}
+</script>
+</head>
+<body>
+<main dir="rtl" lang="ar" class="file-card ct-wrap" data-width="fluid">
+  <header class="file-header">
+    <span class="ct-kicker">🎬 عرض قانوني ومجاني</span>
+    <h1 class="file-title">أفلام كرتون</h1>
+    <p class="file-fact is-known">أفلام كاملة، من غير اشتراك، ومسموح بعرضها</p>
+    <p class="file-intro">
+      كل فيلم في الصفحة دي بنعرضه من قناة صنّاعه الرسمية، مش رافعينه عندنا.
+      الأفلام دي من مشاريع مفتوحة (Blender وMorevna Project) أصحابها نشروها برخص
+      المشاع الإبداعي (Creative Commons) اللي بتسمح بالعرض والمشاركة بشروط الرخصة المكتوبة تحت كل فيلم.
+    </p>
+  </header>
+
+  <nav class="file-nav" aria-label="صفحات الموقع">
+    <a href="https://fanous-kids.vercel.app/">🏠 الرئيسية</a>
+    <a href="https://fanous-kids.vercel.app/nursery">🌱 الحضانة</a>
+    <a href="https://fanous-kids.vercel.app/stages">🗂️ المراحل</a>
+    <a href="https://fanous-kids.vercel.app/islam">🕌 إسلامي</a>
+    <a href="https://fanous-kids.vercel.app/quran-hub">📜 القرآن</a>
+    <a href="https://fanous-kids.vercel.app/courses.html">🎓 كورسات</a>
+    <a class="active" aria-current="page" href="/cartoons.html">🎬 أفلام</a>
+    <a href="https://fanous-kids.vercel.app/account">دخول / اعمل حساب</a>
+  </nav>
+
+  <section class="ct-sec" aria-labelledby="ct-filters-h">
+    <div class="ct-sec-head">
+      <h2 id="ct-filters-h">اتفرج على اللي يناسبك</h2>
+      <p>اختار لمين الفيلم، أو من أنهي استوديو.</p>
+    </div>
+    <div class="ct-filters" id="ct-filters">
+      <div class="ct-tabs" role="group" aria-label="تصنيف الجمهور">
+        <button type="button" class="ct-tab is-on" data-aud="all" aria-pressed="true">الكل <span class="ct-n">١٠</span></button>
+        <button type="button" class="ct-tab" data-aud="kids" aria-pressed="false">للأطفال <span class="ct-n">٦</span></button>
+        <button type="button" class="ct-tab" data-aud="family" aria-pressed="false">للأكبر والعيلة <span class="ct-n">٤</span></button>
+      </div>
+      <div class="ct-chips" role="group" aria-label="اختيار الاستوديو">
+        <button type="button" class="ct-chip is-on" data-studio="all" aria-pressed="true">كل الاستوديوهات</button>
+        <button type="button" class="ct-chip" data-studio="blender" aria-pressed="false">Blender</button>
+        <button type="button" class="ct-chip" data-studio="morevna" aria-pressed="false">Morevna / Pepper&amp;Carrot</button>
+      </div>
+      <p class="ct-count" id="ct-count" aria-live="polite">١٠ فيلم</p>
+    </div>
+  </section>
+
+  <section class="ct-sec" aria-labelledby="ct-all-h">
+    <div class="ct-sec-head">
+      <h2 id="ct-all-h">الأفلام</h2>
+      <p>اضغط على الصورة والفيلم يشتغل مكانها.</p>
+    </div>
+    <p class="ct-warn">
+      الفيديو بيتعرض من يوتيوب، فممكن تظهر بعده اقتراحات لفيديوهات تانية من نفس القناة —
+      الأفضل إن حد من الكبار يكون موجود مع الطفل وهو بيتفرج.
+    </p>
+
+    <div class="ct-grid" id="ct-grid">
+
+      <article class="ct-card" data-aud="kids" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-yt="aqz-KE-bpKQ" aria-label="شغّل فيلم Big Buck Bunny، ١٠ دقايق، مناسب من ٦ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">10:35</span>
+          <span class="ct-age">من ٦ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Big Buck Bunny — الأرنب الكبير</h3>
+          <p class="ct-meta"><span>2008</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">أرنب طيب بيتعرض لمقالب من تلات قوارض، فيقرر يعلّمهم درس. فيه مقالب عنيفة شوية وفراشة بتموت، فالأحسن معاه حد كبير.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-yt="aqz-KE-bpKQ">شغّل الفيلم</a>
+            <a class="ct-src" href="https://peach.blender.org/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Big Buck Bunny (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="kids" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=JOhiWY7XmoY" data-yt="JOhiWY7XmoY" aria-label="شغّل فيلم Caminandes 1، دقيقة ونص، مناسب من ٤ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/JOhiWY7XmoY/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">1:30</span>
+          <span class="ct-age">من ٤ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Caminandes 1: Llama Drama — اللاما والطريق</h3>
+          <p class="ct-meta"><span>2013</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">لاما في باتاجونيا عايز يعدّي الطريق، والطريق ما بيسيبش حد يعدّي بهدوء.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=JOhiWY7XmoY" data-yt="JOhiWY7XmoY">شغّل الفيلم</a>
+            <a class="ct-src" href="https://caminandes.com/episodes/llama-drama" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Caminandes 1 (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="kids" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=Z4C82eyhwgU" data-yt="Z4C82eyhwgU" aria-label="شغّل فيلم Caminandes 2، دقيقتين ونص، مناسب من ٤ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/Z4C82eyhwgU/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">2:26</span>
+          <span class="ct-age">من ٤ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Caminandes 2: Gran Dillama — اللاما والسور</h3>
+          <p class="ct-meta"><span>2013</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">اللاما شاف أكل حلو ورا سور، والمشكلة إن السور ليه صاحب مش بيحب الزوار.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=Z4C82eyhwgU" data-yt="Z4C82eyhwgU">شغّل الفيلم</a>
+            <a class="ct-src" href="https://caminandes.com/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Caminandes 2 (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="kids" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=SkVqJ1SGeL0" data-yt="SkVqJ1SGeL0" aria-label="شغّل فيلم Caminandes 3، دقيقتين ونص، مناسب من ٤ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/SkVqJ1SGeL0/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">2:30</span>
+          <span class="ct-age">من ٤ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Caminandes 3: Llamigos — الشتا</h3>
+          <p class="ct-meta"><span>2016</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">الشتا جات والأكل قلّ، واللاما وطائر صغير بيتنافسوا على نفس الحاجة، وكل واحد عايز يدفي نفسه.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=SkVqJ1SGeL0" data-yt="SkVqJ1SGeL0">شغّل الفيلم</a>
+            <a class="ct-src" href="https://studio.blender.org/projects/caminandes-3/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Caminandes 3 (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="kids" data-studio="morevna">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=v6-r01Jb_HM" data-yt="v6-r01Jb_HM" aria-label="شغّل حلقة بيبر وكاروت ٥، دقيقتين، مناسبة من ٦ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/v6-r01Jb_HM/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">2:13</span>
+          <span class="ct-age">من ٦ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Pepper &amp; Carrot 5: Holiday Special</h3>
+          <p class="ct-meta"><span>Morevna</span><span class="dot">·</span><span>CC BY-SA 4.0</span><span class="dot">·</span><span>الكلام بالإنجليزي</span></p>
+          <p class="ct-story">بيبر بتاخد راحة قصيرة، وتطلع مع كاروت يلعبوا في وادي التلج. رسم David Revoy وتحريك Morevna Project.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=v6-r01Jb_HM" data-yt="v6-r01Jb_HM">شغّل الفيلم</a>
+            <a class="ct-src" href="https://morevnaproject.org/pepper-and-carrot/episode-5/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لحلقة بيبر وكاروت ٥ (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="kids" data-studio="morevna">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=cTb1_w8hvqY" data-yt="cTb1_w8hvqY" aria-label="شغّل حلقة بيبر وكاروت ٦، ٧ دقايق ونص، مناسبة من ٦ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cTb1_w8hvqY/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">7:35</span>
+          <span class="ct-age">من ٦ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Pepper &amp; Carrot 6: مسابقة الجرعات</h3>
+          <p class="ct-meta"><span>Morevna</span><span class="dot">·</span><span>CC BY-SA 4.0</span><span class="dot">·</span><span>الكلام بالإنجليزي</span></p>
+          <p class="ct-story">بيبر بتسافر جزيرة كومونا تدخل مسابقة الجرعات، وبتحضّر أفضل جرعة تعرفها. رسم David Revoy وتحريك Morevna Project.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=cTb1_w8hvqY" data-yt="cTb1_w8hvqY">شغّل الفيلم</a>
+            <a class="ct-src" href="https://morevnaproject.org/pepper-and-carrot/episode-6/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لحلقة بيبر وكاروت ٦ (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="family" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=eRsGyueVLvQ" data-yt="eRsGyueVLvQ" aria-label="شغّل فيلم Sintel، ١٥ دقيقة، مناسب من ١٢ سنة">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">14:48</span>
+          <span class="ct-age">من ١٢ سنة</span>
+        </a>
+        <div class="ct-body">
+          <h3>Sintel — سينتل والتنين</h3>
+          <p class="ct-meta"><span>2010</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">بنت بتربّي تنين صغير، ولما ياخدوه منها، بتبدأ رحلة طويلة تدوّر عليه. فيها قتال ودم وحزن، مش للأطفال الصغار.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=eRsGyueVLvQ" data-yt="eRsGyueVLvQ">شغّل الفيلم</a>
+            <a class="ct-src" href="https://durian.blender.org/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Sintel (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="family" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=Y-rmzh0PI3c" data-yt="Y-rmzh0PI3c" aria-label="شغّل فيلم Cosmos Laundromat، ١٢ دقيقة، مناسب من ١٤ سنة">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/Y-rmzh0PI3c/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">12:11</span>
+          <span class="ct-age">من ١٤ سنة</span>
+        </a>
+        <div class="ct-body">
+          <h3>Cosmos Laundromat: First Cycle — الخروف</h3>
+          <p class="ct-meta"><span>2015</span><span class="dot">·</span><span>Blender</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">خروف على جزيرة لوحده بيحس إن حياته بلا معنى، لحد ما يظهرله غريب بيعرض عليه حياة تانية. قصة عن الأمل، ومناسبة للأكبر سنًا.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=Y-rmzh0PI3c" data-yt="Y-rmzh0PI3c">شغّل الفيلم</a>
+            <a class="ct-src" href="https://gooseberry.blender.org/cosmos-laundromat-first-cycle/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Cosmos Laundromat (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="family" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=WhWc3b3KhnY" data-yt="WhWc3b3KhnY" aria-label="شغّل فيلم Spring، ٨ دقايق، مناسب من ٨ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/WhWc3b3KhnY/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">7:44</span>
+          <span class="ct-age">من ٨ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Spring — الربيع</h3>
+          <p class="ct-meta"><span>2019</span><span class="dot">·</span><span>Blender Studio</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">بنت راعية وكلبها بيقابلوا أرواح الجبل، والشتا لازم تخلص عشان الربيع يرجع تاني.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=WhWc3b3KhnY" data-yt="WhWc3b3KhnY">شغّل الفيلم</a>
+            <a class="ct-src" href="https://studio.blender.org/projects/spring/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Spring (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-card" data-aud="family" data-studio="blender">
+        <a class="ct-poster" href="https://www.youtube.com/watch?v=PVGeM40dABA" data-yt="PVGeM40dABA" aria-label="شغّل فيلم Coffee Run، ٣ دقايق، مناسب من ٨ سنين">
+          <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/PVGeM40dABA/hqdefault.jpg" alt="" width="480" height="360">
+          <span class="ct-play" aria-hidden="true">▶</span>
+          <span class="ct-dur">3:05</span>
+          <span class="ct-age">من ٨ سنين</span>
+        </a>
+        <div class="ct-body">
+          <h3>Coffee Run — فنجان قهوة</h3>
+          <p class="ct-meta"><span>2020</span><span class="dot">·</span><span>Blender Studio</span><span class="dot">·</span><span>CC BY</span></p>
+          <p class="ct-story">مطاردة سريعة في شوارع المدينة ورا فنجان قهوة، والرحلة بتتحول لسباق كامل.</p>
+          <div class="ct-actions">
+            <a class="ct-play-btn" href="https://www.youtube.com/watch?v=PVGeM40dABA" data-yt="PVGeM40dABA">شغّل الفيلم</a>
+            <a class="ct-src" href="https://studio.blender.org/projects/coffee-run/" target="_blank" rel="noopener" aria-label="المصدر الرسمي لفيلم Coffee Run (يفتح في تبويب جديد)">المصدر الرسمي ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="ct-warn" id="ct-none" hidden>مفيش أفلام بالاختيار ده. جرّب «الكل».</p>
+  </section>
+
+  <section class="ct-sec" aria-labelledby="ct-partners-h">
+    <div class="ct-sec-head">
+      <h2 id="ct-partners-h">بالاتفاق مع شركات الإنتاج</h2>
+      <p>المحتوى اللي هييجي بعقد وترخيص من شركات الإنتاج.</p>
+    </div>
+    <div class="ct-empty">
+      <span class="ct-empty-ico" aria-hidden="true">🤝</span>
+      <h3>المكان ده لسه فاضي</h3>
+      <p>
+        أول ما يتم اتفاق مع شركة إنتاج، الفيلم بينزل هنا باسمه وترخيصه ومصدره،
+        ومكتوب إنه بيتعرض بالاتفاق مع الشركة. لحد ساعتها، كل الأفلام فوق
+        منشورة برخص بتسمح بعرضها.
+      </p>
+    </div>
+  </section>
+
+  <section class="ct-sec" aria-labelledby="ct-legal-h">
+    <div class="ct-note">
+      <h2 id="ct-legal-h">إزاي بنعرض الأفلام دي قانونيًا؟</h2>
+      <p>
+        كل فيلم هنا نشره صاحبه برخصة من رخص المشاع الإبداعي (Creative Commons) —
+        رخصة <strong>CC BY</strong> أو <strong>CC BY-SA</strong> — يعني مسموح تعرضه وتشاركه،
+        بشرط تذكر اسم صاحب العمل، ولو الرخصة SA تفضل تنشر أي تعديل بنفس الرخصة.
+        إحنا كاتبين تحت كل فيلم الاستوديو والرخصة، وبنعرض الفيلم من القناة الرسمية اللي أنتجته.
+      </p>
+      <p>
+        تقدر تقرا نص الرخص كامل على
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">موقع Creative Commons</a>.
+      </p>
+      <p>
+        لو إنت صاحب حق وشايف إن عرض فيلم هنا مخالف لرخصته،
+        <a href="/contact">ابعتلنا من صفحة التواصل</a>، وهنوقف عرضه لحد ما نراجع.
+      </p>
+    </div>
+    <p class="ct-foot">
+      <strong>تنبيه:</strong> كل فيلم في الصفحة دي له أصحاب حقوق، وهُم اللي سمحوا بعرضه
+      بشروط الرخصة المكتوبة تحته، ومصدره الرسمي لينك جنبه. مدرسة عم فانوس مش مالكة أي فيلم
+      من الأفلام دي، ومش بترفع ولا بتخزّن أي فيلم على سيرفراتها.
+    </p>
+  </section>
+
+  <footer class="file-closing">
+    صفحة الأفلام جزء من مدرسة عم فانوس — «نتعلّم بفرحة، ونكبر بإيمان».
+  </footer>
+</main>
+
+<script src="/nav-kids.js"></script>
+<script src="/nav-family.js"></script>
+<script src="/nav-tahfeez.js"></script>
+<script src="/courses-nav.js"></script>
+<script src="/nav-more.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  var current = null;
+
+  function stopCurrent() {
+    if (!current) return;
+    current.frame.replaceWith(current.poster);
+    current = null;
+  }
+
+  function play(card, id) {
+    if (current && current.card === card) {
+      var f0 = current.frame.querySelector('iframe');
+      if (f0) f0.focus();
+      return;
+    }
+    stopCurrent();
+    var poster = card.querySelector('.ct-poster');
+    if (!poster) return;
+    var frame = document.createElement('div');
+    frame.className = 'ct-frame';
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    var h = card.querySelector('h3');
+    ifr.title = h ? h.textContent : 'فيلم';
+    ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+    ifr.setAttribute('allowfullscreen', '');
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.appendChild(ifr);
+    poster.replaceWith(frame);
+    current = { card: card, frame: frame, poster: poster };
+    ifr.focus();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var trigger = ev.target.closest ? ev.target.closest('.ct-poster, .ct-play-btn') : null;
+    if (!trigger) return;
+    var card = trigger.closest('.ct-card');
+    var id = trigger.getAttribute('data-yt');
+    if (!card || !id) return;
+    ev.preventDefault();
+    play(card, id);
+  });
+
+  /* الفلتر — بيظهر بس لما الجافاسكريبت يشتغل، ومن غيره الصفحة بتعرض كل الأفلام */
+  var aud = 'all', studio = 'all';
+  var cards = [].slice.call(document.querySelectorAll('.ct-card'));
+  var countEl = document.getElementById('ct-count');
+  var filterBox = document.getElementById('ct-filters');
+
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+
+  function apply() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var okA = aud === 'all' || c.getAttribute('data-aud') === aud;
+      var okS = studio === 'all' || c.getAttribute('data-studio') === studio;
+      var show = okA && okS;
+      c.hidden = !show;
+      if (show) n++;
+    });
+    if (current && current.card.hidden) stopCurrent();
+    if (countEl) countEl.textContent = n === 1 ? 'فيلم واحد' : (ar(n) + ' فيلم');
+    var empty = document.getElementById('ct-none');
+    if (empty) empty.hidden = n !== 0;
+  }
+
+  [].slice.call(document.querySelectorAll('.ct-tab')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      aud = b.getAttribute('data-aud');
+      [].slice.call(document.querySelectorAll('.ct-tab')).forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+  [].slice.call(document.querySelectorAll('.ct-chip')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      studio = b.getAttribute('data-studio');
+      [].slice.call(document.querySelectorAll('.ct-chip')).forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+
+  if (filterBox) filterBox.classList.add('is-ready');
+  apply();
+})();
+</script>
+</body>
+</html>
